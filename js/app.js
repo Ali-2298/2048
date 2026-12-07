@@ -13,8 +13,13 @@ let hasWon = false; // this will prevent from the winning popup from always show
 /*-------------------------------- Functions --------------------------------*/
 window.onload = function() {
     document.getElementById("startBtn").addEventListener("click", function() {
-        setGame();
-        this.disabled = true; // This is so the button is disabled when playing the game
+        if (!grid) {
+            setGame();
+            this.innerText = "New Game";
+        } else {
+            resetGame();
+        }
+        this.blur();
     });
 };
 function setGame() {
@@ -219,10 +224,9 @@ function setTwo() {
         let r = Math.floor(Math.random() * rows);
         let c = Math.floor(Math.random() * columns);
         if (grid[r][c] == 0) {
-            grid[r][c] = 2;
+            grid[r][c] = Math.random() < 0.9 ? 2 : 4;
             let tile = document.getElementById(r.toString() + "-" + c.toString());
-            tile.innerText = "2";
-            tile.classList.add("num2");
+            updateTile(tile, grid[r][c]);
             found = true;
         }
     }
@@ -241,8 +245,8 @@ function hasEmptyTile() {
 }
 /*----------------------------- Event Listeners -----------------------------*/
 document.addEventListener('keyup', (e) => {
-    if (!grid) return; // ignore arrow keys until Start Game has been clicked
-    if (!grid) return; // ignore arrow keys until Start Game has been clicked (grid doesn't exist yet)
+    if (!grid) return;
+    if (popupOpen()) return;
     let moved = false;
     if (e.code === "ArrowLeft") {
         moved = slideLeft();
@@ -259,7 +263,7 @@ document.addEventListener('keyup', (e) => {
     if (moved) {
         setTwo();
         document.getElementById("score").innerText = score;
-        checkWin(); // 
+        if (checkWin()) return;
     }
     if (!canMove()) {
         gameOver();
@@ -267,8 +271,21 @@ document.addEventListener('keyup', (e) => {
 
 });
 
+document.addEventListener('keydown', (e) => {
+    if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.code)) {
+        e.preventDefault();
+    }
+});
+
+function popupOpen() {
+    return !document.getElementById("gameOverBox").classList.contains("hidden") ||
+           !document.getElementById("winBox").classList.contains("hidden");
+}
+
 // restart the game button. (this was a struggle)
-document.getElementById("restartBtn").addEventListener("click", () => {
+document.getElementById("restartBtn").addEventListener("click", () => resetGame());
+
+function resetGame() {
     score = 0;
     hasWon = false;
     grid = [
@@ -292,7 +309,7 @@ document.getElementById("restartBtn").addEventListener("click", () => {
     // start fresh game with two tiles
     setTwo();
     setTwo();
-});
+}
 // ending the game button
 document.getElementById("endBtn").addEventListener("click", () => {
     document.getElementById("winBox").classList.add("hidden");
