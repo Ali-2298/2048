@@ -6,6 +6,7 @@ let score = 0;
 const rows = 4;
 const columns = 4; // 4x4 grid
 let hasWon = false; // this will prevent from the winning popup from always showing over and over again with every move
+let best = 0;
 /*------------------------ Cached Element References ------------------------*/
 
 
@@ -246,6 +247,26 @@ function hasEmptyTile() {
 /*----------------------------- Event Listeners -----------------------------*/
 document.addEventListener('keyup', (e) => handleMove(e.code));
 
+function loadBest() {
+    try {
+        best = parseInt(localStorage.getItem("best2048"), 10) || 0;
+    } catch (err) {
+        best = 0;
+    }
+    document.getElementById("best").innerText = best;
+}
+
+function updateBest() {
+    if (score <= best) return;
+    best = score;
+    document.getElementById("best").innerText = best;
+    try {
+        localStorage.setItem("best2048", best);
+    } catch (err) {}
+}
+
+loadBest();
+
 function handleMove(direction) {
     if (!grid) return;
     if (popupOpen()) return;
@@ -265,6 +286,7 @@ function handleMove(direction) {
     if (moved) {
         setTwo();
         document.getElementById("score").innerText = score;
+        updateBest();
         if (checkWin()) return;
     }
     if (!canMove()) {

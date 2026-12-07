@@ -5,7 +5,8 @@ body {
     text-align: center;
 }
 hr {
-    width: 430px;
+    width: 90%;
+    max-width: 430px;
 }
 .hud {
   display: grid;
@@ -26,8 +27,7 @@ hr {
 }
 
 #grid{
-    width: 400px;
-    height: 400px;
+    width: min(400px, 92vw);
 
     background-color: gray;
     border: 5px solid lightgray;
@@ -38,17 +38,18 @@ hr {
     touch-action: none;
 }
 .tile {
-    width: 90px;
-    height: 90px;
+    width: 25%;
+    aspect-ratio: 1;
+    box-sizing: border-box;
     border: 5px solid lightgray;
 
-    font-size: 30px;
+    font-size: clamp(18px, 7vw, 30px);
     font-weight: bold;
     display: flex;
     justify-content: center;
     align-items: center;
 }
-#score {
+#score, #best {
     background-color: palegoldenrod;
     color: black;
     font-size: 24px;
