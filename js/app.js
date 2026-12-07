@@ -301,11 +301,6 @@ function showDirection(direction, before) {
     const d = names[direction];
     if (!d) return;
 
-    const board = document.getElementById("grid");
-    board.classList.remove("nudge-left", "nudge-right", "nudge-up", "nudge-down");
-    void board.offsetWidth;
-    board.classList.add("nudge-" + d);
-
     for (let r = 0; r < rows; r++) {
         for (let c = 0; c < columns; c++) {
             if (grid[r][c] !== 0 && grid[r][c] !== before[r][c]) {
