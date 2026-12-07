@@ -270,6 +270,7 @@ loadBest();
 function handleMove(direction) {
     if (!grid) return;
     if (popupOpen()) return;
+    let before = grid.map(row => [...row]);
     let moved = false;
     if (direction === "ArrowLeft") {
         moved = slideLeft();
@@ -283,6 +284,7 @@ function handleMove(direction) {
     else if (direction === "ArrowDown") {
         moved = slideDown();
     }
+    showDirection(direction, before);
     if (moved) {
         setTwo();
         document.getElementById("score").innerText = score;
@@ -291,6 +293,27 @@ function handleMove(direction) {
     }
     if (!canMove()) {
         gameOver();
+    }
+}
+
+function showDirection(direction, before) {
+    const names = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
+    const d = names[direction];
+    if (!d) return;
+
+    const board = document.getElementById("grid");
+    board.classList.remove("nudge-left", "nudge-right", "nudge-up", "nudge-down");
+    void board.offsetWidth;
+    board.classList.add("nudge-" + d);
+
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < columns; c++) {
+            if (grid[r][c] !== 0 && grid[r][c] !== before[r][c]) {
+                const tile = document.getElementById(r + "-" + c);
+                void tile.offsetWidth;
+                tile.classList.add("slide-" + d);
+            }
+        }
     }
 }
 

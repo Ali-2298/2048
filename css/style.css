@@ -183,6 +183,37 @@ background-color: darkorange;
 }
 .pop { animation: pop 180ms ease-out; }
 
+@keyframes fromRight { from { translate: 60% 0; } to { translate: 0 0; } }
+@keyframes fromLeft  { from { translate: -60% 0; } to { translate: 0 0; } }
+@keyframes fromBelow { from { translate: 0 60%; } to { translate: 0 0; } }
+@keyframes fromAbove { from { translate: 0 -60%; } to { translate: 0 0; } }
+
+.slide-left, .slide-right, .slide-up, .slide-down { z-index: 1; }
+
+.slide-left  { animation: fromRight 140ms ease-out; }
+.slide-right { animation: fromLeft  140ms ease-out; }
+.slide-up    { animation: fromBelow 140ms ease-out; }
+.slide-down  { animation: fromAbove 140ms ease-out; }
+
+.pop.slide-left  { animation: pop 180ms ease-out, fromRight 140ms ease-out; }
+.pop.slide-right { animation: pop 180ms ease-out, fromLeft  140ms ease-out; }
+.pop.slide-up    { animation: pop 180ms ease-out, fromBelow 140ms ease-out; }
+.pop.slide-down  { animation: pop 180ms ease-out, fromAbove 140ms ease-out; }
+
+@keyframes nudgeLeft  { 40% { translate: -8px 0; } }
+@keyframes nudgeRight { 40% { translate: 8px 0; } }
+@keyframes nudgeUp    { 40% { translate: 0 -8px; } }
+@keyframes nudgeDown  { 40% { translate: 0 8px; } }
+
+#grid.nudge-left  { animation: nudgeLeft  160ms ease-out; }
+#grid.nudge-right { animation: nudgeRight 160ms ease-out; }
+#grid.nudge-up    { animation: nudgeUp    160ms ease-out; }
+#grid.nudge-down  { animation: nudgeDown  160ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+    .tile, #grid { animation: none !important; }
+}
+
 .tile { will-change: transform, opacity; }
 
 
