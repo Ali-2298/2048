@@ -244,20 +244,22 @@ function hasEmptyTile() {
     return false;
 }
 /*----------------------------- Event Listeners -----------------------------*/
-document.addEventListener('keyup', (e) => {
+document.addEventListener('keyup', (e) => handleMove(e.code));
+
+function handleMove(direction) {
     if (!grid) return;
     if (popupOpen()) return;
     let moved = false;
-    if (e.code === "ArrowLeft") {
+    if (direction === "ArrowLeft") {
         moved = slideLeft();
     }
-    else if (e.code === "ArrowRight") {
+    else if (direction === "ArrowRight") {
         moved = slideRight();
     }
-    else if (e.code === "ArrowUp") {
+    else if (direction === "ArrowUp") {
         moved = slideUp();
     }
-    else if (e.code === "ArrowDown") {
+    else if (direction === "ArrowDown") {
         moved = slideDown();
     }
     if (moved) {
@@ -268,7 +270,26 @@ document.addEventListener('keyup', (e) => {
     if (!canMove()) {
         gameOver();
     }
+}
 
+let touchStartX = 0;
+let touchStartY = 0;
+const gridEl = document.getElementById("grid");
+
+gridEl.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+gridEl.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return;
+    if (Math.abs(dx) > Math.abs(dy)) {
+        handleMove(dx > 0 ? "ArrowRight" : "ArrowLeft");
+    } else {
+        handleMove(dy > 0 ? "ArrowDown" : "ArrowUp");
+    }
 });
 
 document.addEventListener('keydown', (e) => {

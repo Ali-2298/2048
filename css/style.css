@@ -35,6 +35,7 @@ hr {
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
+    touch-action: none;
 }
 .tile {
     width: 90px;
