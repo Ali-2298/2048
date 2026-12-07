@@ -241,6 +241,7 @@ function hasEmptyTile() {
 }
 /*----------------------------- Event Listeners -----------------------------*/
 document.addEventListener('keyup', (e) => {
+    if (!grid) return; // ignore arrow keys until Start Game has been clicked (grid doesn't exist yet)
     let moved = false;
     if (e.code === "ArrowLeft") {
         moved = slideLeft();
