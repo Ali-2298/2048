@@ -200,10 +200,10 @@ background-color: darkorange;
 .pop.slide-up    { animation: pop 180ms ease-out, fromBelow 140ms ease-out; }
 .pop.slide-down  { animation: pop 180ms ease-out, fromAbove 140ms ease-out; }
 
-@keyframes nudgeLeft  { 40% { translate: -2px 0; } }
-@keyframes nudgeRight { 40% { translate: 2px 0; } }
-@keyframes nudgeUp    { 40% { translate: 0 -2px; } }
-@keyframes nudgeDown  { 40% { translate: 0 2px; } }
+@keyframes nudgeLeft  { 40% { translate: 0px 0; } }
+@keyframes nudgeRight { 40% { translate: 0px 0; } }
+@keyframes nudgeUp    { 40% { translate: 0 0px; } }
+@keyframes nudgeDown  { 40% { translate: 0 0px; } }
 
 #grid.nudge-left  { animation: nudgeLeft  160ms ease-out; }
 #grid.nudge-right { animation: nudgeRight 160ms ease-out; }
